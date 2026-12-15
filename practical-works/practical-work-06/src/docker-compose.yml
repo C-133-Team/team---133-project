@@ -1,0 +1,30 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/tempo.db
+      FRONTEND_DIST: /app/frontend/dist
+      TEMPO_ALLOW_SEED: "1"
+    volumes:
+      - tempo-data:/data
+
+  # Опциональный профиль PostgreSQL:
+  #   docker compose --profile pg up --build
+  # и задать app: DATABASE_URL=postgresql+psycopg://tempo:tempo@db:5432/tempo
+  db:
+    image: postgres:16-alpine
+    profiles: ["pg"]
+    environment:
+      POSTGRES_DB: tempo
+      POSTGRES_USER: tempo
+      POSTGRES_PASSWORD: tempo
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+volumes:
+  tempo-data: {}
+  pg-data: {}

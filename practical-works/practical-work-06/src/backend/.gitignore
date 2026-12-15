@@ -1,0 +1,9 @@
+.venv/
+.pip-cache/
+.tmp/
+.npm-cache/
+__pycache__/
+*.py[cod]
+*.db
+.pytest_cache/
+.coverage

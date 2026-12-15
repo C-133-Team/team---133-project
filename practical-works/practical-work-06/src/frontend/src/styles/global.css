@@ -1,0 +1,268 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-900 font-sans text-fg antialiased;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 2px solid #6b8e71;
+    outline-offset: 2px;
+  }
+  ::selection {
+    background: rgba(107, 142, 113, 0.35);
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.1) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.55);
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field-input {
+    @apply w-full rounded-input border border-line bg-ink-900/60 px-2.5 py-1.5 text-sm text-fg outline-none transition-colors duration-150 focus:border-sage-600;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-input bg-sage-500 px-3.5 py-2 text-sm font-medium text-[#0F0F0F] transition-opacity duration-150 hover:opacity-90 disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-input border border-line bg-white/[0.03] px-3.5 py-2 text-sm text-fg-soft transition-colors duration-150 hover:bg-white/[0.07] hover:text-fg disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply px-2.5 py-2 text-xs;
+  }
+  .rail-btn {
+    @apply flex h-10 w-10 items-center justify-center rounded-[10px] text-fg-muted transition-colors duration-150 hover:bg-white/[0.05] hover:text-fg;
+  }
+  .rail-btn.active {
+    @apply bg-sage-500/10 text-sage-300;
+  }
+  .kbd {
+    @apply rounded border border-line bg-white/[0.04] px-1.5 py-0.5 font-mono text-xs text-fg-muted;
+  }
+
+  /* чекбокс задачи: галочка с анимацией отрисовки */
+  .task-check-btn {
+    @apply flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-fg-muted text-transparent transition-colors duration-150 hover:border-sage-400;
+  }
+  .task-check-btn svg path {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+  }
+  .task-check-btn.checked {
+    @apply border-sage-500 bg-sage-500/15 text-sage-300;
+  }
+  .task-check-btn.checked svg path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.3s ease;
+  }
+
+  /* markdown: wiki-ссылки и чекбоксы */
+  .wiki-link {
+    @apply cursor-pointer rounded bg-sage-500/10 px-1 font-medium text-sage-300 transition-colors duration-150 hover:bg-sage-500/20;
+  }
+  .md-task {
+    list-style: none;
+    margin-left: -1.4em;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .md-checkbox {
+    width: 15px;
+    height: 15px;
+    margin-top: 3px;
+    flex: none;
+    cursor: pointer;
+    border-radius: 4px;
+    border: 1.5px solid rgba(168, 168, 168, 0.6);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #0f0f0f;
+    user-select: none;
+  }
+  .md-task-done .md-checkbox {
+    background: #6b8e71;
+    border-color: #6b8e71;
+  }
+  .md-task-done > p {
+    @apply text-fg-muted line-through;
+  }
+  .md-table-wrap {
+    overflow-x: auto;
+    margin: 0.6em 0;
+  }
+
+  /* граф */
+  .g-link {
+    stroke: rgba(255, 255, 255, 0.14);
+  }
+  .g-node {
+    cursor: pointer;
+  }
+  .g-node circle {
+    stroke-width: 1.3;
+    transition: stroke 0.12s ease;
+  }
+  .g-node-note circle {
+    fill: #1a1a1b;
+    stroke: #8fad97;
+  }
+  .g-node-task circle {
+    fill: #1f1f20;
+    stroke: #c9a96e;
+  }
+  .g-label {
+    fill: #a8a8a8;
+    font-size: 12px;
+    text-anchor: middle;
+    pointer-events: none;
+    user-select: none;
+  }
+  .g-dim {
+    opacity: 0.15;
+  }
+  .g-node.g-hover circle {
+    stroke: #e5e5e5;
+    stroke-width: 2;
+  }
+  .g-node.g-hover .g-label {
+    fill: #e5e5e5;
+  }
+  /* интерактивный граф: фильтр, статусы, выделение */
+  .g-filter-dim {
+    opacity: 0.12;
+  }
+  .g-node-done circle {
+    fill: #1f1f20;
+    stroke: #757575;
+  }
+  .g-hub circle {
+    stroke: #a8c3ae;
+    stroke-width: 2.2;
+  }
+  .g-selected circle {
+    stroke: #e5e5e5;
+    stroke-width: 2.5;
+    filter: drop-shadow(0 0 6px rgba(229, 229, 229, 0.35));
+  }
+  .panel-btn {
+    @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-md text-fg-soft transition-colors duration-150 hover:bg-white/[0.06] hover:text-fg;
+  }
+
+  /* проза markdown в тон темы */
+  .prose-tempo {
+    @apply text-[15px] leading-[1.7] text-fg;
+  }
+  .prose-tempo h1 {
+    @apply mb-2 mt-5 text-2xl font-semibold tracking-tight text-fg;
+  }
+  .prose-tempo h2 {
+    @apply mb-1.5 mt-4 text-lg font-semibold tracking-tight text-fg;
+  }
+  .prose-tempo h3 {
+    @apply mb-1 mt-3 text-base font-semibold text-fg;
+  }
+  .prose-tempo p {
+    @apply my-1.5;
+  }
+  .prose-tempo ul {
+    @apply my-1.5 list-disc space-y-0.5 pl-5;
+  }
+  .prose-tempo ol {
+    @apply my-1.5 list-decimal space-y-0.5 pl-5;
+  }
+  .prose-tempo code {
+    @apply rounded bg-ink-700 px-1.5 py-0.5 font-mono text-xs text-sage-300;
+  }
+  .prose-tempo pre {
+    @apply my-2 overflow-auto rounded-lg border border-line bg-ink-950/60 p-3;
+  }
+  .prose-tempo pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-tempo blockquote {
+    @apply my-2 rounded-r-md border-l-2 border-sage-600 pl-3 text-fg-soft;
+  }
+  .prose-tempo table {
+    @apply my-2 w-full border-collapse text-sm;
+  }
+  .prose-tempo th {
+    @apply border border-line bg-ink-800 px-2.5 py-1.5 text-left font-medium text-fg-soft;
+  }
+  .prose-tempo td {
+    @apply border border-line px-2.5 py-1.5;
+  }
+  .prose-tempo hr {
+    @apply my-3 border-line;
+  }
+  .prose-tempo a {
+    @apply text-sage-300 underline decoration-sage-600/50 underline-offset-2;
+  }
+}
+
+@layer utilities {
+  @keyframes panel-in {
+    from {
+      transform: translateX(28px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+  .animate-panel-in {
+    animation: panel-in 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.18s ease-out;
+  }
+  @keyframes rise-in {
+    from {
+      transform: translateY(8px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  .animate-rise-in {
+    animation: rise-in 0.2s ease-out;
+  }
+}
